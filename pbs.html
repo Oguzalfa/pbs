@@ -1087,10 +1087,40 @@
             color: #1e40af;
         }
 
+        /* Mobile Menu Toggle Button */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-menu-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Mobile Responsive Styles */
         @media (max-width: 1024px) {
             .sidebar {
                 transform: translateX(-100%);
-                transition: transform 0.3s;
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 999;
+                width: 280px;
             }
 
             .sidebar.open {
@@ -1099,6 +1129,250 @@
 
             .main-content {
                 margin-left: 0;
+                padding: 20px 16px;
+                max-width: 100vw;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .header {
+                padding: 16px 20px;
+                margin: -20px -16px 20px -16px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .header h2 {
+                font-size: 20px;
+            }
+
+            .header-actions {
+                flex-wrap: wrap;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px !important;
+            }
+
+            .stat-card {
+                padding: 16px !important;
+            }
+
+            .stat-card h3 {
+                font-size: 24px !important;
+            }
+
+            .content-card {
+                padding: 20px !important;
+                margin-bottom: 16px !important;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 16px 12px;
+            }
+
+            .header {
+                padding: 12px 16px;
+                margin: -16px -12px 16px -12px;
+            }
+
+            .header h2 {
+                font-size: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+
+            .content-card {
+                padding: 16px !important;
+                border-radius: 16px !important;
+            }
+
+            .btn {
+                padding: 10px 16px !important;
+                font-size: 14px !important;
+            }
+
+            .btn-primary, .btn-success {
+                width: 100%;
+            }
+
+            /* Journey Timeline Mobile */
+            .journey-stage {
+                flex-direction: column !important;
+                padding: 16px !important;
+            }
+
+            .journey-stage > div:first-child {
+                margin-bottom: 12px;
+                margin-left: 0 !important;
+            }
+
+            /* Touchpoints Mobile */
+            #touchpointsAnalysis {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Pain Points & Opportunities Mobile */
+            #painPoints, #opportunities {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Patient Stories Mobile */
+            #patientStories {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Journey Recommendations Mobile */
+            #journeyRecommendations {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Almanac Calendar Mobile */
+            #almanacCalendar {
+                grid-template-columns: repeat(7, 1fr) !important;
+                gap: 4px !important;
+                font-size: 12px !important;
+            }
+
+            /* Trend Topics Mobile */
+            #trendTopicsContainer {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* SEO Analysis Mobile */
+            #seoAnalysisResults > div:first-child {
+                flex-direction: column !important;
+                text-align: center;
+            }
+
+            #seoAnalysisResults > div:first-child > div:first-child {
+                margin-bottom: 12px;
+            }
+
+            /* Toast Mobile */
+            .toast-container {
+                top: 10px !important;
+                right: 10px !important;
+                left: 10px !important;
+                max-width: calc(100% - 20px) !important;
+            }
+
+            .toast {
+                min-width: auto !important;
+                padding: 16px !important;
+            }
+
+            /* Search Bar Mobile */
+            .global-search {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            /* Quick Actions Mobile */
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            /* Goals Widget Mobile */
+            #goalsWidget {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Welcome Widget Mobile */
+            #welcomeMessage {
+                font-size: 20px !important;
+            }
+
+            /* Filter Buttons Mobile */
+            .btn-secondary {
+                font-size: 12px !important;
+                padding: 6px 10px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 12px 8px;
+            }
+
+            .header {
+                padding: 10px 12px;
+                margin: -12px -8px 12px -8px;
+            }
+
+            .header h2 {
+                font-size: 16px;
+            }
+
+            .stat-card h3 {
+                font-size: 20px !important;
+            }
+
+            .stat-card p {
+                font-size: 12px !important;
+            }
+
+            .content-card {
+                padding: 12px !important;
+            }
+
+            .btn {
+                padding: 8px 12px !important;
+                font-size: 13px !important;
+            }
+
+            /* Almanac Calendar Small Mobile */
+            #almanacCalendar {
+                gap: 2px !important;
+                font-size: 10px !important;
+            }
+
+            /* Month/Year Selectors Mobile */
+            #almanacYear, #almanacMonth {
+                font-size: 14px !important;
+                padding: 8px 12px !important;
+            }
+
+            /* Journey Stage Cards Small Mobile */
+            .journey-stage {
+                padding: 12px !important;
+            }
+
+            .journey-stage h5 {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Sidebar Overlay for Mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            backdrop-filter: blur(4px);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-overlay.active {
+                display: block;
             }
         }
         /* Notification System */
@@ -1278,9 +1552,17 @@
     </style>
 </head>
 <body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" id="mobileMenuToggle" aria-label="Menüyü Aç/Kapat">
+        ☰
+    </button>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileMenu()"></div>
+
     <!-- Dashboard -->
     <div id="dashboard" class="dashboard">
-        <div class="sidebar">
+        <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="sidebar-logo">PBS</div>
                 <div>
@@ -4004,8 +4286,45 @@
         const currentYear = new Date().getFullYear();
 
         // Navigation function - defined early and attached to window for global access
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const toggle = document.getElementById('mobileMenuToggle');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('active');
+                
+                if (toggle) {
+                    toggle.textContent = sidebar.classList.contains('open') ? '✕' : '☰';
+                }
+            }
+        }
+
+        function closeMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const toggle = document.getElementById('mobileMenuToggle');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+                
+                if (toggle) {
+                    toggle.textContent = '☰';
+                }
+            }
+        }
+
+        // Navigation function - defined early and attached to window for global access
         window.showPage = function(page, clickedElement) {
             try {
+                // Close mobile menu on navigation
+                if (window.innerWidth <= 1024) {
+                    closeMobileMenu();
+                }
+                
                 console.log('showPage called:', page);
                 
                 // Hide all pages
@@ -4121,6 +4440,68 @@
             }
         };
 
+        // Site-wide validation and initialization
+        function validateSiteIntegrity() {
+            const issues = [];
+            
+            // Check all page IDs exist
+            const requiredPages = [
+                'dashboard', 'campaigns', 'digital', 'dataEntry', 'matrices',
+                'analytics', 'aiAnalysis', 'hinterland', 'marketingStrategies',
+                'healthTourism', 'seasonalTrends', 'contentGenerator',
+                'campaignSimulator', 'countryAnalysis', 'patientJourney',
+                'patientSegmentation'
+            ];
+            
+            requiredPages.forEach(page => {
+                const pageId = page + 'Page';
+                const pageElement = document.getElementById(pageId);
+                if (!pageElement) {
+                    issues.push(`Missing page: ${pageId}`);
+                }
+            });
+            
+            // Check critical functions exist
+            const criticalFunctions = [
+                'showPage', 'showNotification', 'toggleDarkMode',
+                'loadDashboardData', 'updateDashboard'
+            ];
+            
+            criticalFunctions.forEach(funcName => {
+                if (typeof window[funcName] !== 'function') {
+                    issues.push(`Missing function: ${funcName}`);
+                }
+            });
+            
+            if (issues.length > 0) {
+                console.warn('Site integrity issues:', issues);
+            } else {
+                console.log('✅ Site integrity check passed');
+            }
+            
+            return issues.length === 0;
+        }
+
+        // Ensure all buttons have proper handlers
+        function ensureButtonHandlers() {
+            // Fix any buttons without proper onclick handlers
+            document.querySelectorAll('button[onclick], a[onclick]').forEach(btn => {
+                const onclick = btn.getAttribute('onclick');
+                if (onclick && onclick.includes('showPage')) {
+                    // Validate showPage calls
+                    const match = onclick.match(/showPage\(['"]([^'"]+)['"]/);
+                    if (match) {
+                        const pageName = match[1];
+                        const pageId = pageName + 'Page';
+                        const pageElement = document.getElementById(pageId);
+                        if (!pageElement) {
+                            console.warn(`Button references non-existent page: ${pageId}`, btn);
+                        }
+                    }
+                }
+            });
+        }
+
         // Directly show dashboard - no login required
         // Initialize when DOM is ready
         (function() {
@@ -4130,6 +4511,10 @@
                     if (dashboard) {
                         dashboard.style.display = 'block';
                     }
+                    
+                    // Validate site integrity
+                    validateSiteIntegrity();
+                    ensureButtonHandlers();
                     
                     // Initialize demo data if needed
                     if (!localStorage.getItem('hasDemoData')) {
@@ -4144,6 +4529,30 @@
                     } else if (typeof updateDashboard === 'function') {
                         updateDashboard();
                     }
+                    
+                    // Initialize page-specific features
+                    if (typeof initPatientJourney === 'function') {
+                        initPatientJourney();
+                    }
+                    if (typeof initPatientSegmentation === 'function') {
+                        initPatientSegmentation();
+                    }
+                    if (typeof initSeasonalTrends === 'function') {
+                        initSeasonalTrends();
+                    }
+                    if (typeof initAlmanacCalendar === 'function') {
+                        // Only init if on seasonal trends page
+                        if (document.getElementById('seasonalTrendsPage')) {
+                            setTimeout(() => initAlmanacCalendar(), 500);
+                        }
+                    }
+                    
+                    // Load dashboard creative features
+                    if (typeof loadDashboardCreativeFeatures === 'function') {
+                        setTimeout(() => loadDashboardCreativeFeatures(), 300);
+                    }
+                    
+                    console.log('✅ Application initialized successfully');
                 } catch (error) {
                     console.error('Error initializing app:', error);
                 }
@@ -13721,6 +14130,17 @@ Sağlığınız için Levent Hastanesi'ni tercih edin. Randevu ve bilgi için il
         }
 
         // Interaktif hedefler widget'ı
+        // Load all dashboard creative features
+        function loadDashboardCreativeFeatures() {
+            updateWelcomeMessage();
+            updateTimeAndDate();
+            loadGoalsWidget();
+            animateCounters();
+            if (document.getElementById('dashboardPerformanceChart')) {
+                updateDashboardChart();
+            }
+        }
+
         function loadGoalsWidget() {
             const goalsWidget = document.getElementById('goalsWidget');
             if (!goalsWidget) return;
@@ -13804,8 +14224,40 @@ Sağlığınız için Levent Hastanesi'ni tercih edin. Randevu ve bilgi için il
             showNotification('success', 'Hedefler Yenilendi', 'Hedefler güncellendi!');
         }
 
+        // Animate all counters on dashboard
+        function animateCounters() {
+            // Animate total campaigns
+            const totalCampaignsEl = document.getElementById('totalCampaigns');
+            if (totalCampaignsEl) {
+                const target = campaigns.length;
+                animateCounter(totalCampaignsEl, 0, target, 1000);
+            }
+            
+            // Animate active campaigns
+            const activeCampaignsEl = document.getElementById('activeCampaigns');
+            if (activeCampaignsEl) {
+                const target = campaigns.filter(c => c.status === 'active').length;
+                animateCounter(activeCampaignsEl, 0, target, 1000);
+            }
+            
+            // Animate total budget
+            const totalBudgetEl = document.getElementById('totalBudget');
+            if (totalBudgetEl) {
+                const total = campaigns.reduce((sum, c) => sum + (parseFloat(c.budget) || 0), 0);
+                animateCounter(totalBudgetEl, 0, total, 1500, '₺', '', true);
+            }
+            
+            // Animate average ROI
+            const avgROIEl = document.getElementById('avgROI');
+            if (avgROIEl) {
+                const totalBudget = campaigns.reduce((sum, c) => sum + (parseFloat(c.budget) || 0), 0);
+                const avgROI = campaigns.length > 0 && totalBudget > 0 ? (totalBudget * 0.15 / totalBudget * 100) / 100 : 0;
+                animateCounter(avgROIEl, 0, avgROI, 1500, '', 'x', false, 1);
+            }
+        }
+
         // Animasyonlu sayaçlar
-        function animateCounter(element, start, end, duration = 1000, prefix = '', suffix = '') {
+        function animateCounter(element, start, end, duration = 1000, prefix = '', suffix = '', isCurrency = false, decimals = 0) {
             if (!element) return;
             
             const startTime = performance.now();
@@ -13816,11 +14268,32 @@ Sağlığınız için Levent Hastanesi'ni tercih edin. Randevu ve bilgi için il
                 const progress = Math.min(elapsed / duration, 1);
                 
                 const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-                const current = isNumber 
-                    ? Math.floor(start + (end - start) * easeOutQuart)
-                    : end;
+                let current;
                 
-                element.textContent = prefix + (isNumber ? current.toLocaleString('tr-TR') : current) + suffix;
+                if (isNumber) {
+                    if (decimals > 0) {
+                        current = (start + (end - start) * easeOutQuart).toFixed(decimals);
+                    } else {
+                        current = Math.floor(start + (end - start) * easeOutQuart);
+                    }
+                } else {
+                    current = end;
+                }
+                
+                let displayValue;
+                if (isCurrency && isNumber) {
+                    displayValue = prefix + Math.floor(current).toLocaleString('tr-TR', {minimumFractionDigits: 0, maximumFractionDigits: 0}) + suffix;
+                } else if (isNumber) {
+                    if (decimals > 0) {
+                        displayValue = prefix + parseFloat(current).toLocaleString('tr-TR', {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) + suffix;
+                    } else {
+                        displayValue = prefix + current.toLocaleString('tr-TR') + suffix;
+                    }
+                } else {
+                    displayValue = prefix + current + suffix;
+                }
+                
+                element.textContent = displayValue;
                 
                 if (progress < 1) {
                     requestAnimationFrame(update);
